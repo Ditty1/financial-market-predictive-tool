@@ -97,11 +97,12 @@
 
   /* Chapters */
   .chapter {
-    position: relative; padding: 2.75rem 0 2.25rem 3.25rem; border-top: 1px solid var(--rule);
+    padding: 2.75rem 0 2.25rem; border-top: 1px solid var(--rule);
     transition: background-color .3s;
   }
+  .chapter .wrap { position: relative; padding-left: 4.5rem; }
   .chapter .num {
-    position: absolute; left: 0; top: 2.85rem; width: 2.25rem; height: 2.25rem; border-radius: 50%;
+    position: absolute; left: 1.25rem; top: .1rem; width: 2.25rem; height: 2.25rem; border-radius: 50%;
     display: grid; place-items: center; font-family: var(--sans); font-weight: 800; font-size: .95rem;
     border: 1.5px solid var(--rule); color: var(--muted); background: var(--paper);
   }
@@ -116,23 +117,24 @@
   }
   .chapter.speaking .listen { background: var(--teal); color: var(--paper); }
   @media (max-width: 560px) {
-    .chapter { padding-left: 0; padding-top: 4.25rem; }
-    .chapter .num { top: 1.6rem; }
+    .chapter .wrap { padding-left: 1.25rem; }
+    .chapter .num { position: static; margin-bottom: .75rem; }
     .player .name { display: none; }
   }
 
   /* Pipeline */
-  .flow-scroll { overflow-x: auto; margin: 1.25rem 0 .5rem; padding-bottom: .25rem; }
-  ol.flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(7.25rem, 1fr)); gap: .5rem; min-width: 54rem; counter-reset: step; }
+  .chapter .flow-scroll { margin: 1.25rem auto .5rem; }
+  ol.flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .6rem; counter-reset: step; }
   ol.flow li {
-    position: relative; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px;
-    padding: .7rem .7rem .75rem; font-family: var(--sans); font-size: .875rem; line-height: 1.35;
+    counter-increment: step; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px;
+    padding: .7rem .8rem .8rem; font-family: var(--sans); font-size: .875rem; line-height: 1.35;
+  }
+  ol.flow li::before {
+    content: counter(step); display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem;
+    border-radius: 50%; background: var(--teal); color: var(--paper); font-weight: 800; font-size: .8rem; margin-bottom: .45rem;
   }
   ol.flow li b { display: block; font-size: .9375rem; margin-bottom: .2rem; color: var(--ink); }
   ol.flow li span { color: var(--muted); }
-  ol.flow li:not(:last-child)::after {
-    content: ""; position: absolute; right: -.5rem; top: 50%; width: .5rem; height: 2px; background: var(--teal);
-  }
 
   /* Numbers */
   .facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; margin: 1.25rem 0; }
@@ -236,7 +238,7 @@
       <button type="button" class="listen" data-ch="2">▶ Listen to this part</button>
       <p>I wrote the whole system in Python, following the CRISP-DM process. Every decision in the backtest used only information available on that day, so the tool never "sees the future".</p>
     </div>
-    <div class="wrap flow-scroll" tabindex="0" aria-label="System pipeline, scroll sideways on small screens">
+    <div class="wrap flow-scroll" aria-label="System pipeline, in order">
       <ol class="flow">
         <li><b>Collect</b><span>Daily prices from Yahoo Finance</span></li>
         <li><b>Clean</b><span>Sort dates, remove gaps</span></li>
